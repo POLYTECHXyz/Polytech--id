@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLYTECH - Secure Student ID</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:white;text-align:center;padding:20px;margin:0}
+.card{background:white;color:#111;border-radius:16px;padding:20px;max-width:380px;margin:20px auto}
+input{width:90%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
+button{background:#16a34a;color:white;border:none;padding:13px 20px;border-radius:8px;font-size:16px;width:95%;cursor:pointer}
+.wa{background:#25D366;margin-top:10px;display:block;text-decoration:none;color:white;padding:13px;border-radius:8px;font-weight:bold}
+small{color:#666}
+</style>
+</head>
+<body>
+<h2>POLYTECH</h2>
+<p>Secure Student ID Verification</p>
+<div class="card">
+<h3>Verify Student ID</h3>
+<p><small>Enter your Student ID to confirm your status</small></p>
+<input id="sid" placeholder="e.g. POLY-2026-001">
+<br>
+<button onclick="check()">Verify ID</button>
+<p id="result"></p>
+<a class="wa" href="https://wa.me/2348149967842?text=Hello%20POLYTECH%2C%20I%20need%20help%20with%20my%20Student%20ID">Chat on WhatsApp</a>
+<p><small>Contact: Mojere Augusta<br>+2348149967842<br>Mojereaugusta1@gmail.com</small></p>
+</div>
+<script>
+function check(){
+let v=document.getElementById('sid').value.trim();
+let r=document.getElementById('result');
+if(!v){r.innerHTML='Please enter your ID.';r.style.color='red';return;}
+if(v.toUpperCase()==='POLY-2026-001'){r.innerHTML='✅ VERIFIED: Mojere Augusta - Active Student';r.style.color='green';}
+else{r.innerHTML='❌ Not found. Please check ID or chat on WhatsApp.';r.style.color='red';}
+}
+</script>
+</body>
+</html>
