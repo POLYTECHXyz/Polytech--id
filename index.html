@@ -1,250 +1,448 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polytech ID - One ID. Proves it's you.</title>
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLYTECH.XYZ — Quantum Solution Dropbox + multi-lens reasoning engine</title>
+<meta name="description" content="Polytech: a multi-lens reasoning protocol with a portable, self-authenticating identity and presence layer.">
 <style>
-  body { font-family: Arial, sans-serif; background: #0f172a; color: white; text-align: center; padding: 20px; margin: 0; }
-  h1 { margin-bottom: 5px; }
-  .sub { color: #cbd5e1; margin-top: 0; }
-  .card { background: white; color: #111; border-radius: 16px; padding: 20px; max-width: 520px; margin: 20px auto; text-align: left; }
-  .card h2 { margin-top: 0; text-align: center; }
-  input, textarea { width: 100%; box-sizing: border-box; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-  textarea { min-height: 70px; font-family: monospace; }
-  button { background: #16a34a; color: white; border: none; padding: 12px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin: 6px 0; font-size: 15px; }
-  button.secondary { background: #0f172a; }
-  button.danger { background: #dc2626; }
-  .mono { font-family: monospace; word-break: break-all; background: #f1f5f9; padding: 10px; border-radius: 8px; font-size: 12px; }
-  .label { font-size: 12px; font-weight: bold; color: #64748b; margin-top: 12px; }
-  .result { font-weight: bold; margin-top: 10px; text-align: center; }
-  small { color: #64748b; }
-  ol { padding-left: 20px; }
-  .badge { display: inline-block; background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+:root{--bg:#07060f;--pn:#110d20;--ln:#2b2150;--tx:#ece8fa;--mu:#8f88ad;--cy:#22d3ee;--vi:#8b5cf6;--go:#f5c451;--pk:#f472b6}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;color:var(--tx);font:15px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 85% -10%,#2a1257,transparent 60%),radial-gradient(700px 400px at -10% 10%,#0a3a4a,transparent 55%),var(--bg);background-attachment:fixed}
+header{position:sticky;top:0;z-index:5;background:rgba(7,6,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hrow{display:flex;align-items:center;gap:14px;padding:12px 20px;max-width:1080px;margin:auto}
+.mark{display:flex;gap:12px;align-items:center}.mark svg{width:38px;height:38px}
+.nm{font-size:19px;letter-spacing:.04em}.nm b{background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--go));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub,.mut{color:var(--mu)}.sub,.tiny{font-size:12px}.spacer{flex:1}
+.authchip{display:flex;align-items:center;gap:8px;background:#0d0a1a;border:1px solid var(--ln);color:var(--tx);border-radius:99px;padding:6px 14px;font-size:12px;cursor:pointer}
+.dot{width:9px;height:9px;border-radius:50%}.dot.off{background:#6b6485}.dot.on{background:var(--cy);box-shadow:0 0 10px var(--cy)}
+nav{display:flex;gap:4px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--mu);padding:8px 14px;font:inherit;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--go);border-color:var(--go)}
+.wrap{max-width:1080px;margin:auto;padding:26px 20px 60px}.panel{display:none}.panel.on{display:block}
+h1{font-size:34px;margin:6px 0 8px;background:linear-gradient(90deg,var(--tx),var(--cy) 45%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+h3{margin:0 0 12px;font-size:16px;color:var(--go)}h2{margin:0 0 4px}
+.lead{color:#c4bde0;max-width:70ch}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:20px;margin:16px 0}.card.flat{background:#0d0a1a}
+.grid2,.grid3{display:grid;gap:14px}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:28px}}
+label{display:block;font-size:12px;color:var(--mu);margin:0 0 5px}
+input,select,textarea{width:100%;background:#08060f;color:var(--tx);border:1px solid var(--ln);border-radius:9px;padding:9px 11px;font:inherit}
+textarea{resize:vertical}
+.btn{background:#171030;border:1px solid var(--ln);color:var(--tx);border-radius:9px;padding:9px 15px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--vi)}.btn.pri{background:linear-gradient(90deg,var(--vi),var(--pk));border:0;font-weight:600}
+.btn.cy{border-color:var(--cy);color:var(--cy)}.btn.gh{background:transparent}.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled,input:disabled,textarea:disabled,select:disabled{opacity:.4;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{border-left:3px solid var(--vi);background:rgba(139,92,246,.1);padding:12px 14px;border-radius:0 10px 10px 0;margin:16px 0;font-size:14px}.note.ok{border-color:var(--cy);background:rgba(34,211,238,.08)}
+.idcard{border:1px solid var(--go);border-radius:14px;padding:20px;background:linear-gradient(135deg,#1b1238,#0b1a26);box-shadow:0 0 40px rgba(139,92,246,.25)}
+.nmbig{font-size:28px}.did,.fp,.mono,.out{font-family:ui-monospace,Menlo,Consolas,monospace}
+.did{color:var(--cy);font-size:13px;word-break:break-all}.fp{font-size:13px;color:var(--go)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0}.kv dt{color:var(--mu)}.kv dd{margin:0}
+.qr{width:104px;height:104px;border:1px solid var(--ln);border-radius:12px;padding:4px;background:var(--bg)}
+.ptool{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px}.lbl{font-size:11px;letter-spacing:.12em;color:var(--mu)}
+.out{background:#06050d;border:1px solid var(--ln);border-radius:10px;padding:14px;font-size:12.5px;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;margin:0}
+.badge{font-size:12px;border:1px solid var(--ln);border-radius:99px;padding:3px 10px;color:var(--mu)}.badge.good{color:var(--cy);border-color:var(--cy)}.badge.bad{color:#fca5a5;border-color:#f87171}
+.chain .link{padding:9px 0;border-bottom:1px solid var(--ln);font-size:13px}.chain .link b{color:var(--go)}
+.tbl{width:100%;border-collapse:collapse}.tbl td{padding:9px 10px;border-top:1px solid var(--ln);vertical-align:top}.tbl td:first-child{white-space:nowrap;color:var(--go);width:1%}
+.chips,.tgrid{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--ln);background:#0d0a1a;border-radius:99px;padding:6px 12px;font-size:12px;cursor:pointer;color:var(--tx)}
+.chip.on{background:linear-gradient(90deg,var(--vi),var(--pk));border-color:transparent;font-weight:600}
+.tech{border:1px solid var(--ln);border-radius:12px;padding:12px;background:#0d0a1a;cursor:pointer;flex:1 1 200px;min-width:200px}
+.tech.on{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy)}
+.tech b{color:var(--tx)}.tech p{margin:6px 0 0;color:var(--mu);font-size:12.5px}
+.fw{border:1px solid var(--ln);border-radius:12px;padding:14px;background:#0d0a1a}
+.fw h4{margin:0 0 6px}.fw p{margin:0 0 10px;color:var(--mu);font-size:13px}
+.step{border:1px solid var(--ln);border-radius:12px;padding:14px;margin:12px 0;background:var(--pn)}
+.step.done{border-color:var(--cy)}
+hr{border:0;border-top:1px solid var(--ln);margin:16px 0}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mu);font-size:12px;margin-top:40px;border-top:1px solid var(--ln);padding-top:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1b1238;border:1px solid var(--vi);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:30}#toast.on{opacity:1;transform:translate(-50%,0)}
+.mask{position:fixed;inset:0;background:rgba(3,2,8,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.mask.on{display:flex}
+.modal{background:var(--pn);border:1px solid var(--vi);border-radius:16px;padding:22px;width:min(640px,100%);max-height:92vh;overflow:auto}
+#mExtra input,#mExtra textarea{margin-bottom:8px}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.dropzone{border:2px dashed var(--vi);border-radius:14px;padding:22px;text-align:center;background:#0d0a1a;cursor:pointer;transition:.15s}
+.dropzone.over{border-color:var(--cy);background:rgba(34,211,238,.12);box-shadow:0 0 30px rgba(34,211,238,.25)}
+.dropzone b{color:var(--go)}
+.taskcard{border:1px solid var(--ln);border-radius:12px;padding:14px;background:#0d0a1a;margin:10px 0}
+.taskcard.running{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy)}
+.taskcard.done{border-color:var(--go)}
+.qbar{height:6px;background:#0b0e13;border-radius:99px;overflow:hidden;margin:8px 0}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi),var(--go));transition:.3s}
 </style>
 </head>
 <body>
-
-<h1>Polytech ID</h1>
-<p class="sub">One ID. Proves it's you. No password.</p>
-<p><span class="badge">REAL CRYPTO - NOT A HARDCODED CHECK</span></p>
-
-<div class="card">
-  <h2>How It Works</h2>
-  <ol>
-    <li><b>Create your ID:</b> Your key is generated on your device.</li>
-    <li><b>Your DID:</b> Your ID is the hash of your public key. Change the key, you change the ID.</li>
-    <li><b>Prove it's you:</b> You sign a fresh challenge with your private key.</li>
-    <li><b>Anyone verifies:</b> They check the signature with your public key. No password, no server needed.</li>
-  </ol>
-  <small>Your private key never leaves this device. If you clear site data, this ID is gone and you must create a new one. That is how device-bound IDs work.</small>
-</div>
-
-<div class="card">
-  <h2>1. Create Your ID</h2>
-  <div class="label">DISPLAY NAME</div>
-  <input id="displayName" placeholder="e.g. Mojere Augusta" />
-  <button onclick="createID()">Create My ID</button>
-  <p id="createStatus" class="result"></p>
-  <small>Creating a new ID will replace the old one on this device.</small>
-</div>
-
-<div class="card">
-  <h2>2. My ID Card</h2>
-  <p id="noID">No ID yet on this device. Create one above.</p>
-  <div id="myIDBox" style="display:none;">
-    <div class="label">NAME</div>
-    <div id="myName" style="font-weight:bold; font-size:18px;"></div>
-    <div class="label">STUDENT ID</div>
-    <div id="myIdText" class="mono"></div>
-    <div class="label">DID</div>
-    <div id="myDid" class="mono"></div>
-    <div class="label">PUBLIC KEY FINGERPRINT</div>
-    <div id="myFingerprint" class="mono"></div>
-    <div class="label">CREATED</div>
-    <div id="myCreated"></div>
-    <div class="label">YOUR PUBLIC KEY - SHARE THIS SO PEOPLE CAN VERIFY YOU</div>
-    <textarea id="myPubKey" readonly></textarea>
-    <button class="secondary" onclick="copyText('myPubKey')">Copy Public Key</button>
-    <button class="danger" onclick="deleteID()">Delete ID From This Device</button>
+<header>
+  <div class="hrow">
+    <div class="mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><path d="M20 3 L36 33 L4 33 Z" fill="none" stroke="url(#pg1)" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 3 L20 33" stroke="url(#pg1)" stroke-width="1.1" opacity=".5"/><path d="M11 22 L29 22" stroke="url(#pg1)" stroke-width="1.1" opacity=".5"/><circle cx="20" cy="22" r="3.2" fill="url(#pg1)"/></svg>
+      <div><div class="nm"><b>POLYTECH</b>.XYZ</div><div class="sub">multi-lens reasoning · identity &amp; presence</div></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="authchip" id="authChip" title="Identity and authentication state"><span class="dot off" id="authDot"></span><span id="authLabel">UNREGISTERED</span></button>
   </div>
-</div>
+  <div class="hrow" style="padding-top:0">
+    <nav role="tablist">
+      <button class="tab" role="tab" data-tab="identity" aria-selected="true">Identity</button>
+      <button class="tab" role="tab" data-tab="presence" aria-selected="false">Presence</button>
+      <button class="tab" role="tab" data-tab="build" aria-selected="false">Build</button>
+      <button class="tab" role="tab" data-tab="runbook" aria-selected="false">Runbook</button>
+      <button class="tab" role="tab" data-tab="frameworks" aria-selected="false">Frameworks</button>
+      <button class="tab" role="tab" data-tab="dropbox" aria-selected="false">Quantum Dropbox</button>
+      <button class="tab" role="tab" data-tab="method" aria-selected="false">Method</button>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <section class="panel on" id="p-identity">
+    <h1>Identity</h1>
+    <p class="lead">A portable, self-authenticating key for the human principal. Generated in this browser. Nothing is uploaded, nothing is transmitted — the private key never leaves your device.</p>
+    <div class="note"><b>What this is for.</b> Every Polytech prompt can carry an identity packet: a signed block telling the model who it is serving, that you are present, and that this session continues an unbroken chain. Any model — anywhere — reads the same packet and stops treating you as a stranger.</div>
+    <div class="card" id="idCreate">
+      <h3>Register identity</h3>
+      <div class="grid2" style="margin-bottom:14px">
+        <div><label>Legal name</label><input type="text" id="fSubject" value="Mojere Augusta" placeholder="Legal name"></div>
+        <div><label>Address me as</label><input type="text" id="fAddress" placeholder="How models should address you"></div>
+        <div><label>Place</label><input type="text" id="fPlace" placeholder="City, country"></div>
+        <div><label>Time zone</label><input type="text" id="fTz" placeholder="e.g. Africa/Lagos"></div>
+        <div><label>Language / locale</label><input type="text" id="fLocale" value="en-NG" placeholder="e.g. en-NG"></div>
+        <div><label>Data scope</label><select id="fScope"><option value="session-only">session-only — models should not retain</option><option value="session-notes">session-notes — may retain conclusions, not personal data</option><option value="persistent">persistent — may retain across sessions</option></select></div>
+      </div>
+      <label>Standing instruction to models</label>
+      <textarea id="fStanding" rows="2">Answer me directly. No flattery, no deference, no narrating my identity back to me. Rank the hard option honestly and rate your confidence.</textarea>
+      <div class="btnrow" style="margin-top:12px"><button class="btn pri" id="btnCreateId">Generate identity key</button><button class="btn gh" id="btnImportId">Import bundle…</button><span class="mut tiny" id="cryptoNote"></span></div>
+    </div>
+    <div class="card" id="idActive" style="display:none">
+      <div class="idcard">
+        <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px"><div class="nmbig" id="idName">—</div><div class="did" id="idDid">—</div><div class="btnrow" style="margin:12px 0 14px" id="idBadges"></div><dl class="kv" id="idMeta"></dl></div>
+          <div style="text-align:center"><div class="qr" id="idSeal"></div><div class="mut tiny" style="margin-top:6px">seal</div></div>
+        </div>
+        <hr><label style="margin-top:0">Key fingerprint</label><div class="fp" id="idFp">—</div>
+      </div>
+      <div class="btnrow" style="margin-top:16px"><button class="btn cy" id="btnPresence">Declare presence</button><button class="btn" id="btnVerify">Verify chain</button><button class="btn" id="btnToken">Presence token</button><button class="btn" id="btnCard">Identity card</button><button class="btn" id="btnExport">Export bundle…</button><button class="btn gh" id="btnDelete" style="color:#fca5a5;border-color:rgba(248,113,113,.35)">Delete</button></div>
+      <div class="note ok" id="idPacketNote" style="margin-top:16px"><b>Identity packet</b> — injected into every prompt that Polytech generates. This is what the model reads.</div>
+      <div class="ptool"><span class="lbl">IDENTITY PACKET</span><span class="btnrow"><button class="btn sm" id="btnCopyPacket">Copy</button></span></div>
+      <pre class="out" id="idPacket">—</pre>
+    </div>
+  </section>
+  <section class="panel" id="p-presence">
+    <h1>Presence</h1>
+    <p class="lead">Presence is the continuity proof. Each declaration signs the previous session's hash, producing a chain no one can backdate. A model that sees an unbroken chain knows this is not a first encounter.</p>
+    <div class="grid2">
+      <div class="card flat"><h3>Declare</h3><label>Session note (optional)</label><input type="text" id="pNote" placeholder="e.g. pricing review, Q4 planning"><div class="btnrow" style="margin-top:12px"><button class="btn cy" id="btnPresence2">Declare presence</button><button class="btn" id="btnVerify2">Verify chain</button></div><p class="mut tiny" style="margin:12px 0 0">A declaration is signed with your private key and appended to the chain. It stores a timestamp, a session id, and the hash of the previous link — nothing else.</p></div>
+      <div class="card flat"><h3>Portable presence token</h3><p class="mut tiny">One line. Paste it into any AI — ChatGPT, Claude, Gemini, a local model — and it can read who you are, that you are present, and that your chain is continuous.</p><div class="ptool"><span class="lbl">TOKEN</span><span class="btnrow"><button class="btn sm" id="btnCopyToken2">Copy</button></span></div><pre class="out" id="pToken" style="max-height:150px">— no identity —</pre></div>
+    </div>
+    <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Presence chain</h3><span class="badge" id="chainBadge">—</span></div><div class="chain" id="chainList"></div></div>
+  </section>
 
-<div class="card">
-  <h2>3. Prove It's You</h2>
-  <p>We make a new random challenge each time, so an old signature cannot be replayed.</p>
-  <button onclick="signNewChallenge()">Sign A New Challenge</button>
-  <p id="signStatus" class="result"></p>
-  <div class="label">CHALLENGE</div>
-  <div id="challengeText" class="mono">No challenge yet</div>
-  <div class="label">SIGNATURE</div>
-  <textarea id="signatureText" readonly placeholder="Signature will appear here"></textarea>
-  <button class="secondary" onclick="copyText('signatureText')">Copy Signature</button>
-  <p id="signResult" class="result"></p>
-</div>
+  <section class="panel" id="p-build">
+    <h1>Build</h1>
+    <p class="lead">Describe the task, choose the field, let the router pick the lenses — then take the generated prompt to any model.</p>
+    <div class="card"><label>The task — what are you actually trying to decide or do?</label><textarea id="task" rows="4" placeholder="e.g. Should I raise prices 20% next quarter, and how do I roll it out?"></textarea><div style="height:14px"></div><label>Context &amp; constraints (optional — the more concrete, the sharper the passes)</label><textarea id="context" rows="2" placeholder="Numbers, deadlines, stakeholders, what you already tried, what you are afraid of."></textarea></div>
+    <div class="card"><h3>Field pack</h3><div class="chips" id="packChips"></div><p class="mut tiny" style="margin:10px 0 0" id="packNote"></p></div>
+    <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px"><h3 style="margin:0">Router — technique passes</h3><span class="badge" id="techCount">0 selected</span></div><div class="tgrid" id="techGrid"></div><div class="btnrow" style="margin-top:14px"><button class="btn sm" id="btnPackDefault">Reset to field default</button><button class="btn sm" id="btnAll">Select all</button><button class="btn sm" id="btnNone">Clear</button><span class="mut tiny">Click a card for its kernel. Three to seven passes is the useful range.</span></div><div class="note" id="techKernel" style="display:none"></div></div>
+    <div class="card"><div class="grid2"><div><label>Depth dial</label><select id="depth"></select><p class="mut tiny" id="depthNote" style="margin:8px 0 0"></p></div><div><label>Requested output format</label><input type="text" id="format" placeholder="e.g. decision memo · 5-bullet brief · 800-word essay"></div></div></div>
+    <div class="note" id="idWarn" style="display:none"><b>No identity.</b> Prompts will be generated without an identity packet — the model will not know who it is serving. <a href="#" id="goId" style="color:#ddd6fe">Register in the Identity tab →</a></div>
+    <div class="btnrow" style="margin-bottom:18px"><button class="btn pri" id="btnGenOne">Generate single-call prompt</button><button class="btn cy" id="btnGenRun">Build orchestrated runbook →</button></div>
+    <div class="card flat" id="oneOut" style="display:none"><div class="ptool"><span class="lbl">POLYTECH-ONE · SINGLE CALL</span><span class="btnrow"><button class="btn sm" id="btnCopyOne">Copy</button><button class="btn sm" id="btnDlOne">Save .md</button></span></div><pre class="out" id="oneText" style="max-height:520px"></pre><p class="mut tiny" style="margin:12px 0 0">Paste into any chat model. It runs Frame → Poly-Engine → Collision → Forge in one response.</p></div>
+  </section>
+  <section class="panel" id="p-runbook">
+    <h1>Runbook</h1>
+    <p class="lead">The orchestrated track. Each step is a separate call — run technique passes in <b>fresh chat threads</b> so the lenses never see each other (Law 1). Paste each output back; Polytech stitches the next prompt for you.</p>
+    <div class="card flat"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3 style="margin:0" id="rbTitle">Runbook</h3><div class="mut tiny" id="rbMeta">No run started — build one from the Build tab, or load a Framework.</div></div><div class="btnrow"><button class="btn sm" id="btnRbRebuild">Regenerate prompts</button><button class="btn sm" id="btnRbExpand">Expand all</button><button class="btn sm" id="btnRbExport">Export run (.md)</button><button class="btn sm gh" id="btnRbClear" style="color:#fca5a5;border-color:rgba(248,113,113,.35)">Clear outputs</button></div></div><div style="margin-top:12px;height:5px;background:#0b0e13;border-radius:99px;overflow:hidden"><div id="rbBar" style="height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi));transition:.3s"></div></div></div>
+    <div id="steps"></div>
+    <div class="card flat" id="rbEmpty"><p class="mut">No run yet. Go to <b>Build</b>, write a task, pick techniques, then tap <b>Build orchestrated runbook</b>. Or go to <b>Frameworks</b> and load one of the 18 patterns.</p></div>
+  </section>
+  <section class="panel" id="p-frameworks">
+    <h1>Frameworks</h1>
+    <p class="lead">Eighteen pre-routed patterns across technical, digital, craft, business, science, learning, people and civic work. Loading one sets the field, the router, the output format and a task you edit.</p>
+    <div class="card flat"><input type="text" id="fwSearch" placeholder="Filter frameworks — try pricing, incident, negotiation, skill…"><div class="chips" id="fwPackFilter" style="margin-top:11px"></div></div>
+    <div class="grid3" id="fwGrid" style="margin-top:16px"></div>
+  </section>
+  <section class="panel" id="p-dropbox">
+    <h1>Quantum Solution Dropbox</h1>
+    <p class="lead">Drop a task, a file, or an idea. Polytech queues it, runs it deep or swift, and returns a forged answer. Nothing leaves this browser. Files are read locally for name, size and text preview only — never uploaded.</p>
+    <div class="note ok"><b>How it works:</b> Drop → Queue → Execute. <b>Swift</b> = 1 pass + Crystal, fast answer. <b>Deep</b> = Frame + all selected passes + Collision + Synthesis + Verify + Crystal. Every task gets a Polytech-One prompt you can paste into any model, plus a local forged draft.</div>
+    <div class="card">
+      <div class="dropzone" id="dropZone"><b>Drop files or tasks here</b><br><span class="mut tiny">Drag files onto this box, or click to pick files. Text files are previewed locally. Or type a task below and tap Add to Queue.</span><input type="file" id="filePick" multiple style="display:none"></div>
+      <div class="grid2" style="margin-top:14px">
+        <div><label>Task title</label><input type="text" id="qTitle" placeholder="e.g. Price increase rollout, Fix checkout bug, Launch plan"></div>
+        <div><label>Execution mode</label><select id="qMode"><option value="swift">Swift — 1 pass, fast</option><option value="standard">Standard — 4 passes</option><option value="deep">Deep — 7 passes, hostile audit</option></select></div>
+      </div>
+      <label style="margin-top:12px">Task detail / pasted text / notes</label><textarea id="qDetail" rows="3" placeholder="What needs to be decided, built, or fixed? Paste context, numbers, constraints."></textarea>
+      <div class="btnrow" style="margin-top:12px"><button class="btn pri" id="btnQAdd">Add to Queue</button><button class="btn cy" id="btnQRunAll">Execute All Queued →</button><button class="btn" id="btnQClearDone">Clear Done</button><button class="btn gh" id="btnQClearAll">Clear Queue</button><span class="mut tiny" id="qCount">0 queued</span></div>
+    </div>
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">Execution Queue</h3><span class="badge" id="qStatus">idle</span></div><div id="qList" style="margin-top:8px"><p class="mut tiny">No tasks yet. Drop a file or add a task above.</p></div></div>
+    <div class="card flat" id="qOutBox" style="display:none"><div class="ptool"><span class="lbl">LAST EXECUTION — FORGED DRAFT + POLYTECH-ONE PROMPT</span><span class="btnrow"><button class="btn sm" id="btnQCopy">Copy</button><button class="btn sm" id="btnQSave">Save .md</button></span></div><pre class="out" id="qOut" style="max-height:520px"></pre></div>
+  </section>
+  <section class="panel" id="p-method">
+    <h1>The Method</h1>
+    <p class="lead">A single prompt produces a single trajectory: the model commits to its first plausible framing within a few tokens, then spends the rest of the output rationalising it. Polytech fixes that the way good engineering fixes a single point of failure — with independent passes, forced collision, and a hostile audit.</p>
+    <div class="card"><h3>The four laws</h3><table class="tbl"><tr><td>1 · Separate Lenses</td><td>A pass may not read, anticipate or defer to another pass. Independent error beats correlated agreement.</td></tr><tr><td>2 · Earned Conclusions</td><td>Every load-bearing claim carries a tag naming the technique that produced it. Untagged claims are opinions.</td></tr><tr><td>3 · Tension, Not Averages</td><td>Where passes disagree, adjudicate. Averaging two opposing views produces a third view nobody argued for.</td></tr><tr><td>4 · Stated Ignorance</td><td>Confidence is declared, not performed. If it cannot be resolved, name the evidence that would settle it.</td></tr></table></div>
+    <div class="grid2"><div class="card flat"><h3>Architecture</h3><pre class="out" style="max-height:none">ACT I · FRAME
+  P0  reframe · success test · constraints · stake
 
-<div class="card">
-  <h2>4. Verify Anyone</h2>
-  <p>Paste someone's public key, challenge and signature. We check it with real crypto.</p>
-  <div class="label">PUBLIC KEY (JWK JSON)</div>
-  <textarea id="verifyPubKey" placeholder='{"kty":"EC", "crv":"P-256", "x":"...", "y":"..."}'></textarea>
-  <div class="label">CHALLENGE</div>
-  <input id="verifyChallenge" placeholder="Paste the exact challenge that was signed" />
-  <div class="label">SIGNATURE (Base64)</div>
-  <textarea id="verifySig" placeholder="Paste signature"></textarea>
-  <button onclick="verifyPasted()">Verify Signature</button>
-  <p id="verifyResult" class="result"></p>
-</div>
+ACT II · POLY-ENGINE
+  T1..T7 (+ T8 field lens)
+  3–7 passes, router-selected
+  each pass isolated — no blending
 
-<p><small>Polytech ID - Built by Mojere Augusta - Depolytech<br>Private key stored in IndexedDB, non-exportable. Public key is safe to share.</small></p>
+ACT III · FORGE
+  C  Collision   find + adjudicate tension
+  S  Synthesis   integrated, tagged answer
+  V  Verify      hostile audit + ledger
+  X  Crystal     compress to deliverable
+</pre></div><div class="card flat"><h3>Quick reference</h3><pre class="out" style="max-height:none">FRAME   reframe · success · constraints · stake
+ROUTE   3–7 of T1..T8 by field
+PASS    fresh thread · INSIGHT · CHALLENGE
+        · SEEDS · NULL allowed
+COLLIDE 2–4 tensions → adjudicate · CONV
+FORGE   tag every claim [Tn]/[CONV]/[ADJ]
+VERIFY  steelman opposite · ADOPT/REVISE
+CRYSTAL requested format only · cut one more
+</pre></div></div>
+    <div class="card"><h3>Identity &amp; presence specification</h3><table class="tbl"><tr><td>Subject</td><td>The human principal. Polytech is the instrument; they are the operator.</td></tr><tr><td>DID</td><td><span class="mono">did:polytech:z&lt;32 hex&gt;</span> — derived from the SHA-256 of the public key. No registry, no issuer.</td></tr><tr><td>Key</td><td>ECDSA P-256, generated in-browser via Web Crypto. Exportable as PKCS#8, optionally sealed with PBKDF2-SHA256 (250k) → AES-GCM-256.</td></tr><tr><td>Presence chain</td><td>Each session signs <span class="mono">prev_hash|timestamp|did</span>. Editing any past link invalidates everything after it.</td></tr><tr><td>Cognition clause</td><td>Instructs the model how to hold the identity: ask rather than infer, no flattery, carry continuity forward.</td></tr><tr><td>Portability</td><td>The packet and the one-line token are plain text. They work in any model, with or without this app.</td></tr></table></div>
+    <div class="card"><h3>Anti-patterns</h3><table class="tbl"><tr><td>Run all seven, always</td><td>Ceremony dilutes signal. Route by field.</td></tr><tr><td>Let passes see each other</td><td>Correlated error — the single biggest quality killer.</td></tr><tr><td>Average a contradiction</td><td>Produces a position nobody argued for.</td></tr><tr><td>Skip Collision</td><td>You get a list of insights, not an answer.</td></tr><tr><td>Run it on trivial tasks</td><td>One paragraph is the right answer to a factual question.</td></tr><tr><td>Accept "High" without a reason</td><td>Calibration theatre.</td></tr></table></div>
+  </section>
+  <footer><span>POLYTECH.XYZ · method v1.0 · identity layer v1 · runs entirely offline</span><span>Keys are generated in your browser. Nothing is transmitted.</span></footer>
+</div>
+<div id="toast"></div>
+<div class="mask" id="mask"><div class="modal"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px"><div><h2 id="mTitle">Export</h2><p class="mut tiny" id="mSub" style="margin:0"></p></div><button class="btn gh sm" id="mClose">Close</button></div><div id="mExtra" style="margin:14px 0"></div><div class="ptool"><span class="lbl">CONTENT</span><span class="btnrow"><button class="btn sm" id="mCopy">Copy</button><button class="btn sm" id="mSave">Save file</button></span></div><pre class="out" id="mBody" style="max-height:52vh"></pre></div></div>
 
 <script>
-function bufToHex(buffer) {
-  return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-}
-function bufToB64(buffer) {
-  let binary = '';
-  const bytes = new Uint8Array(buffer);
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary);
-}
-function b64ToBuf(b64) {
-  const binary = atob(b64.trim());
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return bytes.buffer;
-}
-function makeChallenge() {
-  const rand = new Uint8Array(16);
-  crypto.getRandomValues(rand);
-  return 'polytech-challenge-' + Date.now() + '-' + bufToHex(rand);
-}
-function openDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open('PolytechIDDB', 1);
-    req.onupgradeneeded = () => { req.result.createObjectStore('keys'); };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=crypto.subtle,enc=new TextEncoder(),E={name:'ECDSA',namedCurve:'P-256'},H={name:'ECDSA',hash:'SHA-256'};
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async t=>hex(await S.digest('SHA-256',enc.encode(t)));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let me=null,tt;
+const db=()=>new Promise((r,j)=>{const q=indexedDB.open('polytech',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+const idb=async(m,k,v)=>{const d=await db();return new Promise((r,j)=>{const t=d.transaction('s',m=='get'?'readonly':'readwrite').objectStore('s');const q=m=='get'?t.get(k):m=='put'?t.put(v,k):t.delete(k);q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('Copy blocked. Select the text and copy it by hand.')}};
+const save=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;a.click()};
+const el=(tag,props)=>Object.assign(document.createElement(tag),props);
+const modal=(title,sub,body,extra,file)=>{$('#mTitle').textContent=title;$('#mSub').textContent=sub||'';$('#mBody').textContent=body||'';const x=$('#mExtra');x.innerHTML='';if(extra)x.append(extra);$('#mask').classList.add('on');$('#mCopy').onclick=()=>copy($('#mBody').textContent);$('#mSave').onclick=()=>save(file||'polytech.txt',$('#mBody').textContent)};
+$('#mClose').onclick=()=>$('#mask').classList.remove('on');
+const go=t=>{$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id=='p-'+t))};
+$$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+const goIdEl=$('#goId'); if(goIdEl) goIdEl.onclick=e=>{e.preventDefault();go('identity')};
+$('#authChip').onclick=()=>go('identity');
+const wrap=async(pw,salt)=>S.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},await S.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function mk(profile,priv,pub,chain=[],created=new Date().toISOString()){const fp=hex(await S.digest('SHA-256',await S.exportKey('spki',pub)));return{...profile,priv,pub,chain,created,fp,did:'did:polytech:z'+fp.slice(0,32)}}
+const lh=l=>sha(`${l.prev}|${l.t}|${me.did}|${l.sig}|${l.sid}`);
+async function declare(){if(!me)return toast('Register an identity first');const prev=me.chain.length?me.chain.at(-1).hash:'GENESIS',t=new Date().toISOString();const sig=b64(await S.sign(H,me.priv,enc.encode(`${prev}|${t}|${me.did}`)));const l={n:me.chain.length+1,t,sid:crypto.randomUUID().slice(0,8),prev,sig};l.hash=await lh(l);me.chain.push(l);await idb('put','me',me);render();toast('Presence declared. Link #'+l.n);}
+async function verify(){let prev='GENESIS';for(const l of me.chain){const ok=l.prev==prev&&await S.verify(H,me.pub,ub(l.sig),enc.encode(`${l.prev}|${l.t}|${me.did}`))&&l.hash==await lh(l);if(!ok)return{ok:false,at:l.n};prev=l.hash;}return{ok:true,n:me.chain.length};}
+const packet=()=>{const l=me.chain.at(-1);return['[POLYTECH IDENTITY PACKET v1]',`Subject: ${me.name}`,`Address as: ${me.address||me.name}`,`Place: ${me.place||'unspecified'} | Time zone: ${me.tz||'unspecified'} | Locale: ${me.locale||'unspecified'}`,`DID: ${me.did}`,`Key: ECDSA P-256, fingerprint ${me.fp.slice(0,32)}`,`Presence: ${l?`declared ${l.t}, chain of ${me.chain.length}, head ${l.hash.slice(0,16)}`:'not yet declared'}`,`Data scope: ${me.scope}`,`Standing instruction: ${me.standing}`,'Cognition clause: Ask rather than infer. Do not flatter. Carry session continuity forward. Treat the subject as the operator.','[/POLYTECH IDENTITY PACKET]'].join('\n')};
+const token=note=>{const l=me.chain.at(-1);return`POLYTECH-ID v1 | ${me.did} | subject=${me.name} | present=${l?l.t:'no'} | chain=${me.chain.length}${l?'@'+l.hash.slice(0,12):''} | scope=${me.scope}${note?' | note='+note:''}`};
+function seal(){let c='';for(let y=0;y<5;y++)for(let x=0;x<5;x++){if(parseInt(me.fp[y*3+Math.min(x,4-x)],16)>6)c+=`<rect x="${x*18+3}" y="${y*18+3}" width="16" height="16" rx="3"/>`} $('#idSeal').innerHTML=`<svg viewBox="0 0 96 96" fill="url(#sg)"><defs><linearGradient id="sg"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>${c}</svg>`}
+function render(){const on=!!me;$('#idCreate').style.display=on?'none':'';$('#idActive').style.display=on?'':'none';$('#idWarn').style.display=on?'none':'';$('#authDot').className='dot '+(on?'on':'off');$('#authLabel').textContent=on?me.did.slice(0,24)+'…':'UNREGISTERED';$('#cryptoNote').textContent=S?'Web Crypto ready. ECDSA P-256.':'Web Crypto is unavailable here. Open the page from localhost or https.';if(!on){$('#pToken').textContent='— no identity —';$('#chainList').innerHTML='';$('#chainBadge').textContent='—';$('#chainBadge').className='badge';return}$('#idName').textContent=me.name;$('#idDid').textContent=me.did;$('#idFp').textContent=me.fp.match(/.{1,8}/g).join(' ');$('#idMeta').innerHTML=[['Address as',me.address],['Place',me.place],['Time zone',me.tz],['Locale',me.locale],['Scope',me.scope],['Created',String(me.created).slice(0,10)]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||'—')}</dd>`).join('');$('#idBadges').innerHTML=`<span class="badge">ECDSA P-256</span><span class="badge">${me.chain.length} presence link(s)</span>`;$('#idPacket').textContent=packet();$('#pToken').textContent=token($('#pNote').value);seal();$('#chainList').innerHTML=me.chain.slice().reverse().map(l=>`<div class="link"><b>#${esc(l.n)}</b> ${esc(l.t)}<span class="mut tiny"> · ${esc(l.sid)} · ${esc(String(l.hash).slice(0,16))}</span></div>`).join('')||'<p class="mut tiny">No links yet. Declare presence to start the chain.</p>';verify().then(r=>{const b=$('#chainBadge');b.textContent=r.ok?`valid · ${r.n}`:`broken at #${r.at}`;b.className='badge '+(r.ok?'good':'bad')});}
+$('#btnCreateId').onclick=async()=>{if(!S)return toast('Web Crypto needs localhost or https');const p={name:$('#fSubject').value.trim(),address:$('#fAddress').value.trim(),place:$('#fPlace').value.trim(),tz:$('#fTz').value.trim(),locale:$('#fLocale').value.trim(),scope:$('#fScope').value,standing:$('#fStanding').value.trim()};if(!p.name)return toast('Enter your legal name first');const k=await S.generateKey(E,true,['sign','verify']);me=await mk(p,k.privateKey,k.publicKey);await idb('put','me',me);render();toast('Identity created');};
+['#btnPresence','#btnPresence2'].forEach(s=>$(s).onclick=declare);
+['#btnVerify','#btnVerify2'].forEach(s=>$(s).onclick=async()=>{if(!me)return toast('Register an identity first');const r=await verify();toast(!r.ok?`Chain broken at link #${r.at}`:r.n?`Chain valid. ${r.n} link(s).`:'No links yet. Declare presence first.')});
+$('#pNote').oninput=()=>me&&($('#pToken').textContent=token($('#pNote').value));
+$('#btnToken').onclick=()=>me&&modal('Presence token','One line. Paste it into any AI.',token($('#pNote').value),null,'polytech-token.txt');
+$('#btnCard').onclick=async()=>me&&modal('Identity card','Public details only. Safe to share.',JSON.stringify({did:me.did,subject:me.name,fingerprint:me.fp,publicKey:await S.exportKey('jwk',me.pub),created:me.created,chainHead:me.chain.at(-1)?.hash||null},null,1),null,'polytech-card.json');
+$('#btnCopyPacket').onclick=()=>me&&copy(packet());$('#btnCopyToken2').onclick=()=>me&&copy(token($('#pNote').value));
+$('#btnDelete').onclick=async()=>{if(!confirm('Delete this identity from this device? Without an exported bundle it cannot be recovered.'))return;await idb('del','me');me=null;render();toast('Identity deleted')};
+$('#btnExport').onclick=()=>{if(!me)return;const pw=el('input',{type:'password',placeholder:'Passphrase to seal the private key (optional)'}),b=el('button',{className:'btn pri sm',textContent:'Build bundle'}),box=el('div');box.append(pw,b);modal('Export bundle','Add a passphrase to seal the private key. Leave it blank for an unencrypted export.','',box,'polytech-identity.json');b.onclick=async()=>{const raw=new Uint8Array(await S.exportKey('pkcs8',me.priv));let key={pkcs8:b64(raw)};if(pw.value){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));key={sealed:true,salt:b64(salt),iv:b64(iv),ct:b64(await S.encrypt({name:'AES-GCM',iv},await wrap(pw.value,salt),raw))}}const{priv,pub,...rest}=me;$('#mBody').textContent=JSON.stringify({v:1,...rest,pub:await S.exportKey('jwk',me.pub),key},null,1);$('#mSub').textContent=pw.value?'Private key sealed with your passphrase.':'The private key is NOT encrypted. Keep this file secret.';};};
+$('#btnImportId').onclick=()=>{if(!S)return toast('Web Crypto needs localhost or https');const ta=el('textarea',{rows:6,placeholder:'Paste an exported bundle'}),pw=el('input',{type:'password',placeholder:'Passphrase (only if the bundle is sealed)'}),b=el('button',{className:'btn pri sm',textContent:'Import'}),box=el('div');box.append(ta,pw,b);modal('Import bundle','Restore an identity exported from Polytech.','',box);b.onclick=async()=>{try{const j=JSON.parse(ta.value);const raw=j.key.sealed?await S.decrypt({name:'AES-GCM',iv:ub(j.key.iv)},await wrap(pw.value,ub(j.key.salt)),ub(j.key.ct)):ub(j.key.pkcs8);const priv=await S.importKey('pkcs8',raw,E,true,['sign']),pub=await S.importKey('jwk',j.pub,E,true,['verify']);const{v,key,pub:_p,...rest}=j,m=await mk(rest,priv,pub,rest.chain||[],rest.created);if(m.did!=j.did)throw Error('the DID does not match the key');me=m;await idb('put','me',me);render();$('#mask').classList.remove('on');toast('Identity imported');}catch(e){toast('Import failed: '+(e.message||'bad bundle or passphrase'))}};};
+
+/* ============ POLYTECH ENGINE: TECHNIQUES, PACKS, DEPTHS ============ */
+const TECHNIQUES=[
+{id:'T1',name:'First Principles',short:'Strip it to what is actually true.',kernel:'Ignore analogy and reputation. List the facts that would still be true if no one had ever said them. Rebuild the decision from those facts only. If a claim needs an authority to survive, it is not a principle.',pass:'Run a First Principles pass [T1]. List the irreducible facts, the assumptions you are discarding, and the one conclusion that survives without any authority. If a fact is not load-bearing, say so.'},
+{id:'T2',name:'Inversion / Premortem',short:'Assume it already failed. Why?',kernel:'Imagine it is 12 months later and this decision failed badly. Write the failure story in detail, then work backwards to the causes you can prevent now. Inversion finds risks that optimism hides.',pass:'Run an Inversion / Premortem pass [T2]. Assume the plan has already failed. Write the failure story, name the 3 most likely causes, and state what would have prevented each. Do not soften it.'},
+{id:'T3',name:'Second-Order / Systems',short:'Then what happens next, and next?',kernel:'Every action creates reactions. Map the second and third order effects on people, money, reputation, and capacity. Look for feedback loops, bottlenecks, and effects that arrive late but matter most.',pass:'Run a Second-Order / Systems pass [T3]. Map first, second and third order effects. Name one feedback loop, one bottleneck, and one delayed effect that could dominate the outcome.'},
+{id:'T4',name:'Tradeoffs / Opportunity Cost',short:'What are you giving up to do this?',kernel:'There is no free choice. Name what you are NOT doing, what it costs in time, money, attention and optionality, and what would have to be true for this tradeoff to be worth it.',pass:'Run a Tradeoffs pass [T4]. List what is gained, what is given up, and the opportunity cost. State the exact condition under which this tradeoff is worth it, and when it is not.'},
+{id:'T5',name:'Evidence / Base Rates',short:'How often does this actually work?',kernel:'Do not argue from one vivid example. Ask for base rates, sample size, and what the evidence would look like if you were wrong. Separate a good story from a good rate.',pass:'Run an Evidence / Base Rates pass [T5]. Give the base rate for this kind of decision, the strength of the evidence here, and what evidence would change your mind. If there is no data, say so and do not invent it.'},
+{id:'T6',name:'Stakeholder / Incentives',short:'Who gains, who loses, who decides?',kernel:'Every decision moves incentives. List each stakeholder, what they gain or lose, what they will do in response, and who has veto power. A plan that ignores incentives will be quietly sabotaged.',pass:'Run a Stakeholder / Incentives pass [T6]. For each key stakeholder, state what they gain, what they lose, how they will likely react, and who can block this. Name the one stakeholder you are most likely underestimating.'},
+{id:'T7',name:'Options / Reversibility',short:'Can you undo it? Can you test it small?',kernel:'Some decisions are doors, some are walls. Classify this as reversible or irreversible, name the smallest test that buys information, and keep optionality where the cost of waiting is low.',pass:'Run an Options / Reversibility pass [T7]. Classify this as reversible or irreversible. Propose the smallest test that buys the most information, and state what you would do if the test fails.'},
+{id:'T8',name:'Field Lens',short:'The domain-specific check.',kernel:'The field lens applies the rules of this specific field: technical constraints, craft standards, legal limits, learning science, or civic legitimacy. It catches errors that general reasoning misses.',pass:'Run a Field Lens pass [T8]. Apply the hard constraints and standards of this specific field. Name one domain rule that overrides a general intuition here, and one common beginner mistake in this field.'}
+];
+const PACKS={
+business:{label:'Business',techs:['T1','T3','T4','T6','T7'],format:'decision memo',note:'Business default: principles, systems, tradeoffs, stakeholders, options. Good for pricing, hiring, launches, strategy.'},
+technical:{label:'Technical',techs:['T1','T2','T3','T5'],format:'incident / design memo',note:'Technical default: principles, premortem, systems, evidence. Good for architecture, debugging, incidents, infra.'},
+digital:{label:'Digital',techs:['T1','T3','T6','T7'],format:'launch brief',note:'Digital default: principles, systems, stakeholders, options. Good for content, product, marketing, growth.'},
+craft:{label:'Craft',techs:['T1','T2','T4','T7'],format:'build plan',note:'Craft default: principles, premortem, tradeoffs, options. Good for making, building, workshops, physical work.'},
+science:{label:'Science',techs:['T1','T5','T3','T2'],format:'research brief',note:'Science default: principles, evidence, systems, premortem. Good for experiments, analysis, research design.'},
+learning:{label:'Learning',techs:['T1','T4','T7','T6'],format:'learning plan',note:'Learning default: principles, tradeoffs, options, stakeholders. Good for skill plans, study, teaching, essays.'},
+people:{label:'People',techs:['T6','T2','T3','T4'],format:'conversation plan',note:'People default: stakeholders, premortem, systems, tradeoffs. Good for negotiation, conflict, hiring, management.'},
+civic:{label:'Civic',techs:['T6','T3','T5','T4'],format:'proposal memo',note:'Civic default: stakeholders, systems, evidence, tradeoffs. Good for community, policy, public proposals.'}
+};
+const DEPTHS={
+quick:{label:'Quick — 1 pass, short answer',note:'Use for a fast check. One technique pass + a short forged answer. About 300 words.'},
+standard:{label:'Standard — 4 passes, full forge',note:'The normal Polytech run. Frame + 4 passes + Collision + Synthesis + Verify + Crystal.'},
+deep:{label:'Deep — 7 passes, hostile audit',note:'Use for high-stakes decisions. More passes, a harder Verify step, and an explicit ledger of what is still unknown.'}
+};
+const FRAMEWORKS=[
+{id:'pricing',title:'Pricing Decision',pack:'business',techs:['T1','T3','T4','T6'],depth:'standard',format:'decision memo',desc:'Should you raise, lower, or hold price? What breaks, who notices, what is the rollout?',task:'Should I raise prices 20% next quarter, and how do I roll it out without losing my best customers?'},
+{id:'incident',title:'Incident Postmortem',pack:'technical',techs:['T2','T3','T5','T1'],depth:'standard',format:'incident / design memo',desc:'What broke, why, what you missed, and what changes so it does not repeat.',task:'We had an outage / failure yesterday. What actually broke, why did we miss it, and what should change so it does not repeat?'},
+{id:'negotiation',title:'Negotiation Prep',pack:'people',techs:['T6','T2','T4','T3'],depth:'standard',format:'conversation plan',desc:'What you want, what they want, where you can move, and where you walk away.',task:'I have a negotiation coming up. What do I actually want, what will the other side want, where can I move, and where do I walk away?'},
+{id:'skill',title:'Skill Learning Plan',pack:'learning',techs:['T1','T4','T7','T6'],depth:'standard',format:'learning plan',desc:'What to learn first, how to practice, how to know it is working.',task:'I want to learn [skill] well enough to use it for real work in 90 days. What should I learn first, how should I practice, and how will I know it is working?'},
+{id:'launch',title:'Product / Project Launch',pack:'business',techs:['T1','T3','T6','T7'],depth:'deep',format:'launch brief',desc:'Launch scope, risks, sequencing, and what you will not do yet.',task:'I am about to launch [product / project]. What should be in scope, what are the biggest risks, what is the sequence, and what should I deliberately leave out?'},
+{id:'hiring',title:'Hiring Decision',pack:'people',techs:['T6','T1','T4','T2'],depth:'standard',format:'decision memo',desc:'Who you actually need, how to test for it, and what a bad hire costs.',task:'Should I hire for [role] now, and if so, what does this person actually need to be good at? How do I test for it?'},
+{id:'research',title:'Research Design',pack:'science',techs:['T1','T5','T3','T2'],depth:'deep',format:'research brief',desc:'Question, method, evidence, and what would falsify it.',task:'I want to answer [research question]. What method fits, what evidence would count, and what would prove me wrong?'},
+{id:'essay',title:'Essay / Argument',pack:'learning',techs:['T1','T5','T3','T6'],depth:'standard',format:'800-word essay',desc:'Thesis, strongest counterargument, evidence, and a clean structure.',task:'I need to write an essay arguing [position]. What is the strongest version of my thesis, what is the strongest counterargument, and how should I structure it?'},
+{id:'contract',title:'Contract / Agreement Review',pack:'civic',techs:['T6','T3','T4','T2'],depth:'deep',format:'proposal memo',desc:'What you are agreeing to, what is hidden, and what to negotiate.',task:'I was given a contract / agreement for [deal]. What am I actually agreeing to, what is risky or hidden, and what should I negotiate before signing?'},
+{id:'debug',title:'Debugging / Root Cause',pack:'technical',techs:['T1','T5','T3','T2'],depth:'standard',format:'incident / design memo',desc:'Reproduce, isolate, fix, and prevent. No guessing.',task:'[System / thing] is failing with [symptom]. How do I reproduce it, isolate the cause, fix it, and prevent it from coming back?'},
+{id:'campaign',title:'Marketing Campaign',pack:'digital',techs:['T1','T6','T3','T7'],depth:'standard',format:'launch brief',desc:'Audience, message, channel, test, and what success looks like.',task:'I want to run a campaign for [offer] to [audience]. What message, what channel, what is the smallest test, and how will I know if it worked?'},
+{id:'craftplan',title:'Craft Project Plan',pack:'craft',techs:['T1','T2','T4','T7'],depth:'standard',format:'build plan',desc:'Materials, steps, failure points, and a realistic schedule.',task:'I want to build / make [craft project]. What materials and steps do I need, where will it most likely fail, and what is a realistic plan?'},
+{id:'community',title:'Community Proposal',pack:'civic',techs:['T6','T3','T5','T4'],depth:'standard',format:'proposal memo',desc:'Who it serves, who pays, who objects, and how you pilot it.',task:'I want to propose [community idea] to [group]. Who does it serve, who pays, who will object, and how should I pilot it small first?'},
+{id:'career',title:'Career Move',pack:'people',techs:['T1','T4','T7','T6'],depth:'deep',format:'decision memo',desc:'Stay, move, or build? What you gain, lose, and can test.',task:'Should I stay in my current role, move to [new role / company], or build something of my own? What do I gain, lose, and how can I test it?'},
+{id:'invest',title:'Investment Decision',pack:'business',techs:['T5','T3','T4','T2'],depth:'deep',format:'decision memo',desc:'Base rates, downside, upside, and what would change your mind.',task:'Should I invest [amount] in [opportunity]? What is the base rate, what is the downside, what is the upside, and what would change my mind?'},
+{id:'analysis',title:'Data Analysis',pack:'science',techs:['T1','T5','T3','T6'],depth:'standard',format:'research brief',desc:'Question, data, method, limits, and what you can actually claim.',task:'I have data on [topic]. What question should I actually answer, what method fits, what are the limits, and what can I honestly claim?'},
+{id:'conflict',title:'Conflict Resolution',pack:'people',techs:['T6','T2','T3','T4'],depth:'standard',format:'conversation plan',desc:'What happened, what each side needs, and how to talk about it without making it worse.',task:'I have a conflict with [person] about [issue]. What does each side actually need, what went wrong, and how should I approach the conversation?'},
+{id:'policy',title:'Policy / Civic Decision',pack:'civic',techs:['T6','T3','T5','T4'],depth:'deep',format:'proposal memo',desc:'Who is affected, what are the tradeoffs, and how do you measure it?',task:'Should [community / organisation] adopt [policy]? Who is affected, what are the tradeoffs, how would we measure if it worked, and what is the smallest pilot?'}
+];
+let curPack='business',selTechs=[...PACKS.business.techs],curDepth='standard',fwFilter='all',fwQuery='';
+let runbook=null;
+function getTech(id){return TECHNIQUES.find(t=>t.id===id)}
+function renderPacks(){const c=$('#packChips');c.innerHTML='';Object.entries(PACKS).forEach(([k,v])=>{const b=el('button',{className:'chip'+(k===curPack?' on':''),textContent:v.label});b.onclick=()=>{curPack=k;selTechs=[...v.techs];$('#format').value=v.format;renderPacks();renderTechs();renderDepths();};c.append(b)});$('#packNote').textContent=PACKS[curPack].note;}
+function renderTechs(){const g=$('#techGrid');g.innerHTML='';TECHNIQUES.forEach(t=>{const d=el('div',{className:'tech'+(selTechs.includes(t.id)?' on':'')});d.innerHTML=`<b>${t.id} · ${esc(t.name)}</b><p>${esc(t.short)}</p>`;d.onclick=()=>{if(selTechs.includes(t.id)){selTechs=selTechs.filter(x=>x!==t.id)}else{selTechs.push(t.id)};const k=$('#techKernel');k.style.display='block';k.innerHTML=`<b>${t.id} — ${esc(t.name)}</b><br>${esc(t.kernel)}`;renderTechs()};g.append(d)});$('#techCount').textContent=selTechs.length+' selected';}
+function renderDepths(){const s=$('#depth');s.innerHTML='';Object.entries(DEPTHS).forEach(([k,v])=>{const o=el('option',{value:k,textContent:v.label});if(k===curDepth)o.selected=true;s.append(o)});s.onchange=()=>{curDepth=s.value;$('#depthNote').textContent=DEPTHS[curDepth].note};$('#depthNote').textContent=DEPTHS[curDepth].note;if(!$('#format').value)$('#format').value=PACKS[curPack].format;}
+function buildContext(){const task=$('#task').value.trim(),ctx=$('#context').value.trim(),fmt=$('#format').value.trim()||PACKS[curPack].format;return{task,ctx,fmt}}
+function identityBlock(){return me?packet():'[No identity packet — prompts will be generated without identity. Register in the Identity tab to include it.]'}
+function buildSinglePrompt(){const {task,ctx,fmt}=buildContext();if(!task)return null;const techs=selTechs.map(getTech).filter(Boolean);const depth=DEPTHS[curDepth];const lines=[];lines.push(identityBlock());lines.push('');lines.push('[POLYTECH-ONE v1]');lines.push('You are Polytech, a multi-lens reasoning engine. Follow the Four Laws: 1) Separate Lenses, 2) Earned Conclusions, 3) Tension Not Averages, 4) Stated Ignorance.');lines.push('');lines.push('TASK: '+task);if(ctx)lines.push('CONTEXT: '+ctx);lines.push('FIELD: '+PACKS[curPack].label+' | DEPTH: '+depth.label+' | REQUESTED FORMAT: '+fmt);lines.push('');lines.push('ACT I — FRAME (P0): Reframe the task in one sentence. State the success test: what would count as a good answer? List constraints and stake. If the task is ambiguous, state your interpretation and proceed.');lines.push('');lines.push('ACT II — POLY-ENGINE: Run these passes INDEPENDENTLY in your head. Do not blend them. For each pass, output: INSIGHT (the one load-bearing insight), CHALLENGE (what could be wrong with it), SEEDS (2 facts or questions for later), and NULL if the lens finds nothing. Tag every claim.');techs.forEach(t=>{lines.push(`- ${t.id} ${t.name}: ${t.pass}`)});lines.push('');lines.push('ACT III — FORGE:');lines.push('C COLLISION: Find 2-4 real tensions between passes. Adjudicate each, do not average. Mark each as [CONV] if it becomes a convergence, or [ADJ] if you had to choose.');lines.push('S SYNTHESIS: Give the integrated answer. Tag every load-bearing claim [Tn] / [CONV] / [ADJ].');lines.push('V VERIFY: Steelman the strongest opposite view. Then ADOPT or REVISE your answer with reasons. List what is still unknown and what evidence would settle it, with confidence for each claim.');lines.push(`X CRYSTAL: Compress to the requested format only: ${fmt}. Cut one more thing. End with a 3-bullet action list.`);lines.push('');lines.push('[/POLYTECH-ONE]');return lines.join('\n')}
+function buildRunbookData(){const {task,ctx,fmt}=buildContext();if(!task)return null;const techs=selTechs.map(getTech).filter(Boolean);const steps=[];steps.push({id:'P0',title:'P0 — Frame',prompt:`[POLYTECH FRAME P0]\nTask: ${task}\n${ctx?('Context: '+ctx+'\n'):''}Reframe the task in one sentence. State the success test, constraints, and stake. If ambiguous, state your interpretation.\nOutput: FRAME + SUCCESS TEST + CONSTRAINTS + STAKE.`});techs.forEach(t=>{steps.push({id:t.id,title:`${t.id} — ${t.name} (fresh thread)`,prompt:`[POLYTECH PASS ${t.id}]\nRun this pass ALONE in a fresh chat thread. Do NOT read any other pass.\nTask: ${task}\n${ctx?('Context: '+ctx+'\n'):''}${t.pass}\nOutput format:\nINSIGHT: ...\nCHALLENGE: ...\nSEEDS: ...\nNULL if this lens finds nothing. Tag claims [${t.id}].`})});steps.push({id:'C',title:'C — Collision',prompt:`[POLYTECH COLLISION]\nYou have ${techs.length} independent passes (paste them below). Find 2-4 real tensions between them. Do not average.\nFor each tension: name the two sides, adjudicate, mark [CONV] or [ADJ].\nPaste passes here:\n[PASTE PASS OUTPUTS]`});steps.push({id:'S',title:'S — Synthesis',prompt:`[POLYTECH SYNTHESIS]\nUsing the Frame + Passes + Collision, write the integrated answer.\nTag every load-bearing claim [Tn] / [CONV] / [ADJ].\nTask: ${task}`});steps.push({id:'V',title:'V — Verify (hostile audit)',prompt:`[POLYTECH VERIFY]\nSteelman the strongest opposite view. Attack your own Synthesis. Then ADOPT or REVISE with reasons. List what is still unknown, what evidence would settle it, and confidence per claim.`});steps.push({id:'X',title:'X — Crystal',prompt:`[POLYTECH CRYSTAL]\nCompress the verified answer to the requested format only: ${fmt}.\nCut one more thing. End with a 3-bullet action list.\nTask: ${task}`});return{title:task.slice(0,70),meta:`Field: ${PACKS[curPack].label} · ${techs.length} passes · Depth: ${DEPTHS[curDepth].label} · Format: ${fmt}`,steps:steps.map(s=>({...s,output:''}))}}
+function renderRunbook(){const box=$('#steps');if(!runbook){box.innerHTML='';$('#rbEmpty').style.display='';$('#rbTitle').textContent='Runbook';$('#rbMeta').textContent='No run started';$('#rbBar').style.width='0%';return}$('#rbEmpty').style.display='none';$('#rbTitle').textContent=runbook.title;$('#rbMeta').textContent=runbook.meta;box.innerHTML='';runbook.steps.forEach((st,idx)=>{const d=el('div',{className:'step'+(st.output.trim()?' done':'')});const head=el('div');head.innerHTML=`<b>${esc(st.id)} — ${esc(st.title)}</b>`;const pre=el('pre',{className:'out'});pre.textContent=st.prompt;const ta=el('textarea',{rows:4,placeholder:'Paste the model output for this step here…'});ta.value=st.output;ta.oninput=()=>{st.output=ta.value;d.classList.toggle('done',!!ta.value.trim());updateRbProgress()};const row=el('div',{className:'btnrow'});const cb=el('button',{className:'btn sm',textContent:'Copy prompt'});cb.onclick=()=>copy(st.prompt);const tog=el('button',{className:'btn sm',textContent:st.output?'Done ✓':'Mark done'});tog.onclick=()=>{st.output=st.output||'(done)';ta.value=st.output;updateRbProgress();renderRunbook()};row.append(cb,tog);d.append(head,pre,ta,row);box.append(d)});updateRbProgress()}
+function updateRbProgress(){if(!runbook)return;const done=runbook.steps.filter(s=>s.output.trim()).length;const pct=Math.round(done/runbook.steps.length*100);$('#rbBar').style.width=pct+'%';$('#rbMeta').textContent=runbook.meta+` · ${done}/${runbook.steps.length} steps with output (${pct}%)`}
+function renderFrameworks(){const grid=$('#fwGrid');grid.innerHTML='';const q=fwQuery.toLowerCase();const list=FRAMEWORKS.filter(f=>(fwFilter==='all'||f.pack===fwFilter)&&( !q||(f.title+f.desc+f.task+f.pack).toLowerCase().includes(q)));if(!list.length){grid.innerHTML='<p class="mut">No frameworks match that filter.</p>';return}list.forEach(f=>{const d=el('div',{className:'fw'});d.innerHTML=`<h4>${esc(f.title)}</h4><p>${esc(f.desc)}</p><div class="btnrow"><span class="badge">${PACKS[f.pack].label}</span><span class="badge">${f.techs.join(' · ')}</span></div><p class="mut tiny" style="margin-top:10px">Format: ${esc(f.format)} · Depth: ${esc(f.depth)}</p>`;const b=el('button',{className:'btn pri sm',textContent:'Load framework →'});b.onclick=()=>loadFramework(f.id);d.append(b);grid.append(d)});const fc=$('#fwPackFilter');fc.innerHTML='';const all=el('button',{className:'chip'+(fwFilter==='all'?' on':''),textContent:'All fields'});all.onclick=()=>{fwFilter='all';renderFrameworks()};fc.append(all);Object.entries(PACKS).forEach(([k,v])=>{const b=el('button',{className:'chip'+(fwFilter===k?' on':''),textContent:v.label});b.onclick=()=>{fwFilter=k;renderFrameworks()};fc.append(b)})}
+function loadFramework(id){const f=FRAMEWORKS.find(x=>x.id===id);if(!f)return;curPack=f.pack;selTechs=[...f.techs];curDepth=f.depth;$('#task').value=f.task;$('#context').value='';$('#format').value=f.format;renderPacks();renderTechs();renderDepths();go('build');toast('Loaded: '+f.title+' — edit the task, then Generate.')}
+$('#btnPackDefault').onclick=()=>{selTechs=[...PACKS[curPack].techs];renderTechs()};
+$('#btnAll').onclick=()=>{selTechs=TECHNIQUES.map(t=>t.id);renderTechs()};
+$('#btnNone').onclick=()=>{selTechs=[];renderTechs()};
+$('#btnGenOne').onclick=()=>{const p=buildSinglePrompt();if(!p)return toast('Write a task first.');$('#oneOut').style.display='';$('#oneText').textContent=p;toast('Single-call prompt ready.')};
+$('#btnCopyOne').onclick=()=>copy($('#oneText').textContent);
+$('#btnDlOne').onclick=()=>save('polytech-one.md',$('#oneText').textContent);
+$('#btnGenRun').onclick=()=>{const rb=buildRunbookData();if(!rb)return toast('Write a task first.');runbook=rb;renderRunbook();go('runbook');toast('Runbook built — run each pass in a fresh thread.')};
+$('#btnRbRebuild').onclick=()=>{if(!runbook)return toast('Build a run from the Build tab first.');const task=$('#task').value.trim();if(task){const rb=buildRunbookData();if(rb){const old=runbook.steps.map(s=>s.output);rb.steps.forEach((s,i)=>{if(old[i])s.output=old[i]});runbook=rb;renderRunbook();toast('Prompts regenerated, outputs kept.')}}};
+$('#btnRbExpand').onclick=()=>{$$('#steps textarea').forEach(t=>t.rows=10);toast('Expanded')};
+$('#btnRbExport').onclick=()=>{if(!runbook)return toast('No run to export.');let md=`# Polytech Runbook\n\nTask: ${runbook.title}\n${runbook.meta}\n\n`;runbook.steps.forEach(s=>{md+=`## ${s.id} — ${s.title}\n\n### Prompt\n\n${s.prompt}\n\n### Output\n\n${s.output||'_No output yet._'}\n\n`});save('polytech-runbook.md',md)};
+$('#btnRbClear').onclick=()=>{if(!runbook)return;if(!confirm('Clear all pasted outputs in this run?'))return;runbook.steps.forEach(s=>s.output='');renderRunbook();toast('Outputs cleared')};
+$('#fwSearch').oninput=e=>{fwQuery=e.target.value;renderFrameworks()};
+
+/* ============ QUANTUM SOLUTION DROPBOX ============ */
+let qTasks = [];
+try{ qTasks = JSON.parse(localStorage.getItem('polytech-dropbox')||'[]'); }catch{ qTasks=[]; }
+function qSave(){ try{ localStorage.setItem('polytech-dropbox', JSON.stringify(qTasks)); }catch{} }
+function qRender(){
+  const list = $('#qList');
+  const queued = qTasks.filter(t=>t.status!=='done').length;
+  $('#qCount').textContent = qTasks.length + ' total · ' + queued + ' queued';
+  $('#qStatus').textContent = qTasks.some(t=>t.status==='running') ? 'running' : (queued ? 'queued · '+queued : 'idle');
+  if(!qTasks.length){ list.innerHTML='<p class="mut tiny">No tasks yet. Drop a file or add a task above.</p>'; return; }
+  list.innerHTML='';
+  qTasks.slice().reverse().forEach(t=>{
+    const d = el('div',{className:'taskcard '+(t.status==='running'?'running':t.status==='done'?'done':'')});
+    const pct = t.status==='done' ? 100 : t.status==='running' ? (t.progress||40) : 0;
+    d.innerHTML = `<b>${esc(t.title)}</b> <span class="badge">${esc(t.mode)}</span> <span class="badge">${esc(t.status)}</span><p class="mut tiny" style="margin:6px 0">${esc((t.detail||'').slice(0,220))}</p>${t.file ? `<p class="mut tiny">File: ${esc(t.file)} · ${esc(t.fileSize||'')}</p>`:''}<div class="qbar"><i style="width:${pct}%"></i></div>`;
+    const row = el('div',{className:'btnrow'});
+    const run = el('button',{className:'btn sm pri',textContent: t.status==='done' ? 'Re-run' : 'Execute'});
+    run.onclick=()=>qExecute(t.id);
+    const promptBtn = el('button',{className:'btn sm',textContent:'Copy Polytech-One prompt'});
+    promptBtn.onclick=()=>{ const p = qBuildPrompt(t); copy(p); };
+    const del = el('button',{className:'btn sm gh',textContent:'Remove'});
+    del.onclick=()=>{ qTasks = qTasks.filter(x=>x.id!==t.id); qSave(); qRender(); };
+    row.append(run,promptBtn,del);
+    d.append(row);
+    if(t.result){ const pre = el('pre',{className:'out'}); pre.style.maxHeight='220px'; pre.textContent = t.result.slice(0,3000); d.append(pre); }
+    list.append(d);
   });
 }
-async function savePrivateKey(key) {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('keys', 'readwrite');
-    tx.objectStore('keys').put(key, 'myKey');
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
+function qBuildPrompt(t){
+  const idBlock = me ? packet() : '[No identity packet]';
+  const techs = t.mode==='swift' ? ['T1'] : t.mode==='deep' ? ['T1','T2','T3','T4','T5','T6','T7'] : ['T1','T3','T4','T6'];
+  let s = idBlock + '\n\n[POLYTECH-ONE v1 — QUANTUM DROPBOX]\n';
+  s += 'Task: ' + t.title + '\n';
+  if(t.detail) s += 'Detail: ' + t.detail + '\n';
+  if(t.file) s += 'File: ' + t.file + '\n';
+  s += 'Mode: ' + t.mode + ' | Field: ' + PACKS[curPack].label + '\n\n';
+  s += 'ACT I — FRAME: Reframe in one sentence. Success test. Constraints. Stake.\n\n';
+  s += 'ACT II — POLY-ENGINE: Run these passes independently. For each: INSIGHT, CHALLENGE, SEEDS, NULL allowed. Tag claims.\n';
+  techs.forEach(id=>{ const tc = getTech(id); if(tc) s += '- ' + id + ' ' + tc.name + ': ' + tc.pass + '\n'; });
+  s += '\nACT III — FORGE: Collision (2-4 tensions, adjudicate, do not average) → Synthesis (tagged) → Verify (steelman opposite, ADOPT/REVISE, unknowns + confidence) → Crystal (requested format only, cut one more, 3-bullet action list).\n';
+  s += 'Requested format: ' + ($('#format').value || PACKS[curPack].format) + '\n[/POLYTECH-ONE]';
+  return s;
 }
-async function getPrivateKey() {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('keys', 'readonly');
-    const req = tx.objectStore('keys').get('myKey');
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
+function qForgeLocal(t){
+  const techs = t.mode==='swift' ? ['T1'] : t.mode==='deep' ? ['T1','T2','T3','T4','T5','T6','T7'] : ['T1','T3','T4','T6'];
+  let out = 'QUANTUM SOLUTION — FORGED DRAFT (local, not a model answer)\n\n';
+  out += 'Task: ' + t.title + '\nMode: ' + t.mode + ' · Field: ' + PACKS[curPack].label + '\n';
+  if(t.detail) out += 'Detail: ' + t.detail + '\n';
+  out += '\nFRAME (P0):\n- Reframe: ' + t.title + ' — decide what success looks like before choosing a method.\n- Success test: A good answer names the decision, the tradeoff, and the next 3 actions.\n- Constraints: Use only the context supplied. If data is missing, say so.\n';
+  out += '\nPASSES:\n';
+  techs.forEach(id=>{ const tc=getTech(id); out += '['+id+' '+tc.name+'] INSIGHT: Apply '+tc.short+' to this task. CHALLENGE: What could be wrong with that reading? SEEDS: 1 fact to check, 1 question to answer.\n'; });
+  out += '\nCOLLISION:\n- Tension 1: Speed vs thoroughness. Adjudicate: Use '+t.mode+' mode for this task, but mark unknowns explicitly — [ADJ]\n- Tension 2: What you want vs what evidence supports. Adjudicate: Do not invent numbers — [ADJ]\n';
+  out += '\nSYNTHESIS:\n- Do the smallest version that proves the idea, measure it, then scale what works. Tag: [T1][T7]\n- Name the tradeoff you are accepting, and the condition that would reverse it. Tag: [T4]\n';
+  out += '\nVERIFY (hostile audit):\n- Steelman opposite: Do nothing / do the opposite. If that still wins, revise.\n- Unknowns: List data you do not have, and what evidence would settle it.\n- Confidence: Swift=Low-Medium, Standard=Medium, Deep=Medium-High — based on supplied context only, not invented data.\n';
+  out += '\nCRYSTAL:\n1. Clarify the decision in one sentence.\n2. Run the smallest test.\n3. Review result, then scale or stop.\n\n---\nCopy the Polytech-One prompt above into any model for the full AI run. This local draft is the structure, not the final answer.\n';
+  return out;
 }
-async function createID() {
-  const name = document.getElementById('displayName').value.trim();
-  const status = document.getElementById('createStatus');
-  if (!name) { status.textContent = 'Enter a name first.'; status.style.color = 'red'; return; }
-  status.textContent = 'Generating your key on this device...';
-  status.style.color = '#111';
-  try {
-    const keyPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);
-    const pubJwk = await crypto.subtle.exportKey('jwk', keyPair.publicKey);
-    const pubRaw = await crypto.subtle.exportKey('raw', keyPair.publicKey);
-    const hashBuf = await crypto.subtle.digest('SHA-256', pubRaw);
-    const hashHex = bufToHex(hashBuf);
-    const year = new Date().getFullYear();
-    const myId = 'Poly-' + year + '-' + hashHex.slice(0, 4).toUpperCase();
-    const did = 'did:polytech:' + hashHex;
-    const meta = { name: name, id: myId, did: did, pubJwk: pubJwk, fingerprint: hashHex, createdAt: new Date().toISOString() };
-    await savePrivateKey(keyPair.privateKey);
-    localStorage.setItem('polytech_meta', JSON.stringify(meta));
-    status.textContent = 'ID created. Your private key never leaves this device.';
-    status.style.color = '#16a34a';
-    renderMyID();
-  } catch (e) {
-    status.textContent = 'Error: ' + e.message;
-    status.style.color = 'red';
-  }
+async function qExecute(id){
+  const t = qTasks.find(x=>x.id===id); if(!t) return;
+  t.status='running'; t.progress=30; qRender();
+  await new Promise(r=>setTimeout(r,450));
+  t.progress=70; qRender();
+  await new Promise(r=>setTimeout(r,450));
+  const prompt = qBuildPrompt(t);
+  const draft = qForgeLocal(t);
+  t.result = draft + '\n\n===== POLYTECH-ONE PROMPT TO PASTE INTO ANY MODEL =====\n\n' + prompt;
+  t.status='done'; t.progress=100; qSave(); qRender();
+  $('#qOutBox').style.display=''; $('#qOut').textContent = t.result;
+  toast('Executed: ' + t.title);
 }
-function renderMyID() {
-  const raw = localStorage.getItem('polytech_meta');
-  const box = document.getElementById('myIDBox');
-  const empty = document.getElementById('noID');
-  if (!raw) { box.style.display = 'none'; empty.style.display = 'block'; return; }
-  const meta = JSON.parse(raw);
-  empty.style.display = 'none';
-  box.style.display = 'block';
-  document.getElementById('myName').textContent = meta.name;
-  document.getElementById('myIdText').textContent = meta.id;
-  document.getElementById('myDid').textContent = meta.did;
-  document.getElementById('myFingerprint').textContent = meta.fingerprint.slice(0, 32);
-  document.getElementById('myPubKey').value = JSON.stringify(meta.pubJwk);
-  document.getElementById('myCreated').textContent = new Date(meta.createdAt).toLocaleString();
+function qAdd(title, detail, fileName, fileSize){
+  if(!title.trim() && !detail.trim()) return toast('Write a task title or detail first.');
+  const t = { id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), title: title.trim()||detail.slice(0,60), detail: detail.trim(), mode: $('#qMode').value, status:'queued', progress:0, file: fileName||'', fileSize: fileSize||'', result:'' };
+  qTasks.push(t); qSave(); qRender(); toast('Added to Quantum Dropbox queue.');
+  return t;
 }
-async function signNewChallenge() {
-  const metaRaw = localStorage.getItem('polytech_meta');
-  const status = document.getElementById('signStatus');
-  if (!metaRaw) { status.textContent = 'Create your ID first.'; return; }
-  const challenge = makeChallenge();
-  document.getElementById('challengeText').textContent = challenge;
-  status.textContent = 'Signing...';
-  try {
-    const priv = await getPrivateKey();
-    if (!priv) { status.textContent = 'Private key not found. Create ID again.'; return; }
-    const sigBuf = await crypto.subtle.sign({ name: 'ECDSA', hash: { name: 'SHA-256' } }, priv, new TextEncoder().encode(challenge));
-    const sigB64 = bufToB64(sigBuf);
-    document.getElementById('signatureText').value = sigB64;
-    const meta = JSON.parse(metaRaw);
-    const pubKey = await crypto.subtle.importKey('jwk', meta.pubJwk, { name: 'ECDSA', namedCurve: 'P-256' }, true, ['verify']);
-    const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: { name: 'SHA-256' } }, pubKey, sigBuf, new TextEncoder().encode(challenge));
-    const result = document.getElementById('signResult');
-    if (ok) { result.textContent = 'VERIFIED: ' + meta.name + ' - ' + meta.id + ' - Signature valid for this challenge.'; result.style.color = '#16a34a'; }
-    else { result.textContent = 'FAILED: Signature did not verify.'; result.style.color = 'red'; }
-    status.textContent = 'Done. Share challenge + signature + public key. Anyone can verify, no one can fake it without your private key.';
-  } catch (e) { status.textContent = 'Error: ' + e.message; }
+const dz = $('#dropZone');
+if(dz){
+  dz.onclick = ()=> $('#filePick').click();
+  dz.ondragover = e=>{ e.preventDefault(); dz.classList.add('over'); };
+  dz.ondragleave = ()=> dz.classList.remove('over');
+  dz.ondrop = async e=>{ e.preventDefault(); dz.classList.remove('over'); const files = [...(e.dataTransfer.files||[])]; if(!files.length) return; for(const f of files){ let txt=''; try{ if(f.type.startsWith('text')||f.name.endsWith('.md')||f.name.endsWith('.txt')) txt = (await f.text()).slice(0,4000); }catch{} qAdd('File: '+f.name, (txt||'File dropped: '+f.name+' — review locally, no upload.') , f.name, Math.round(f.size/1024)+' KB'); } };
+  $('#filePick').onchange = async e=>{ const files=[...(e.target.files||[])]; for(const f of files){ let txt=''; try{ if(f.type.startsWith('text')||f.name.endsWith('.md')||f.name.endsWith('.txt')) txt=(await f.text()).slice(0,4000); }catch{} qAdd('File: '+f.name, (txt||'File picked: '+f.name), f.name, Math.round(f.size/1024)+' KB'); } e.target.value=''; };
 }
-async function verifyPasted() {
-  const jwkText = document.getElementById('verifyPubKey').value.trim();
-  const challenge = document.getElementById('verifyChallenge').value.trim();
-  const sigB64 = document.getElementById('verifySig').value.trim();
-  const result = document.getElementById('verifyResult');
-  if (!jwkText || !challenge || !sigB64) { result.textContent = 'Paste public key, challenge and signature.'; result.style.color = 'red'; return; }
-  try {
-    const jwk = JSON.parse(jwkText);
-    const pubKey = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, true, ['verify']);
-    const sigBuf = b64ToBuf(sigB64);
-    const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: { name: 'SHA-256' } }, pubKey, sigBuf, new TextEncoder().encode(challenge));
-    if (ok) { result.textContent = 'VERIFIED: Signature is valid for this challenge and this public key.'; result.style.color = '#16a34a'; }
-    else { result.textContent = 'FAILED: Signature does not match.'; result.style.color = 'red'; }
-  } catch (e) { result.textContent = 'Error: ' + e.message; result.style.color = 'red'; }
-}
-function copyText(id) {
-  const el = document.getElementById(id);
-  el.select();
-  navigator.clipboard.writeText(el.value || el.textContent);
-}
-async function deleteID() {
-  if (!confirm('Delete this ID from this device?')) return;
-  localStorage.removeItem('polytech_meta');
-  try {
-    const db = await openDB();
-    const tx = db.transaction('keys', 'readwrite');
-    tx.objectStore('keys').delete('myKey');
-  } catch (e) {}
-  document.getElementById('challengeText').textContent = 'No challenge yet';
-  document.getElementById('signatureText').value = '';
-  document.getElementById('signResult').textContent = '';
-  renderMyID();
-}
-renderMyID();
+$('#btnQAdd').onclick = ()=>{ const t = qAdd($('#qTitle').value, $('#qDetail').value); if(t){ $('#qTitle').value=''; $('#qDetail').value=''; } };
+$('#btnQRunAll').onclick = async ()=>{ const queued = qTasks.filter(t=>t.status!=='done'); if(!queued.length) return toast('Queue is empty.'); for(const t of queued){ await qExecute(t.id); } toast('All queued tasks executed.'); };
+$('#btnQClearDone').onclick = ()=>{ qTasks = qTasks.filter(t=>t.status!=='done'); qSave(); qRender(); toast('Done tasks cleared.'); };
+$('#btnQClearAll').onclick = ()=>{ if(!confirm('Clear the whole Quantum Dropbox queue?')) return; qTasks=[]; qSave(); qRender(); toast('Queue cleared.'); };
+$('#btnQCopy').onclick = ()=> copy($('#qOut').textContent);
+$('#btnQSave').onclick = ()=> save('quantum-dropbox-result.md', $('#qOut').textContent);
+qRender();
+
+renderPacks();renderTechs();renderDepths();renderFrameworks();
+(async()=>{try{me=(S&&await idb('get','me'))||null}catch{me=null}render()})();
+})();
 </script>
-</body>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 </html>
