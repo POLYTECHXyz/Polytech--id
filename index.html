@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polytech ID - One ID. Proves it's you.</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0f172a; color: white; text-align: center; padding: 20px; margin: 0; }
+  h1 { margin-bottom: 5px; }
+  .sub { color: #cbd5e1; margin-top: 0; }
+  .card { background: white; color: #111; border-radius: 16px; padding: 20px; max-width: 520px; margin: 20px auto; text-align: left; }
+  .card h2 { margin-top: 0; text-align: center; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+  textarea { min-height: 70px; font-family: monospace; }
+  button { background: #16a34a; color: white; border: none; padding: 12px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin: 6px 0; font-size: 15px; }
+  button.secondary { background: #0f172a; }
+  button.danger { background: #dc2626; }
+  .mono { font-family: monospace; word-break: break-all; background: #f1f5f9; padding: 10px; border-radius: 8px; font-size: 12px; }
+  .label { font-size: 12px; font-weight: bold; color: #64748b; margin-top: 12px; }
+  .result { font-weight: bold; margin-top: 10px; text-align: center; }
+  small { color: #64748b; }
+  ol { padding-left: 20px; }
+  .badge { display: inline-block; background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Polytech ID</h1>
+<p class="sub">One ID. Proves it's you. No password.</p>
+<p><span class="badge">REAL CRYPTO - NOT A HARDCODED CHECK</span></p>
+
+<div class="card">
+  <h2>How It Works</h2>
+  <ol>
+    <li><b>Create your ID:</b> Your key is generated on your device.</li>
+    <li><b>Your DID:</b> Your ID is the hash of your public key. Change the key, you change the ID.</li>
+    <li><b>Prove it's you:</b> You sign a fresh challenge with your private key.</li>
+    <li><b>Anyone verifies:</b> They check the signature with your public key. No password, no server needed.</li>
+  </ol>
+  <small>Your private key never leaves this device. If you clear site data, this ID is gone and you must create a new one. That is how device-bound IDs work.</small>
+</div>
+
+<div class="card">
+  <h2>1. Create Your ID</h2>
+  <div class="label">DISPLAY NAME</div>
+  <input id="displayName" placeholder="e.g. Mojere Augusta" />
+  <button onclick="createID()">Create My ID</button>
+  <p id="createStatus" class="result"></p>
+  <small>Creating a new ID will replace the old one on this device.</small>
+</div>
+
+<div class="card">
+  <h2>2. My ID Card</h2>
+  <p id="noID">No ID yet on this device. Create one above.</p>
+  <div id="myIDBox" style="display:none;">
+    <div class="label">NAME</div>
+    <div id="myName" style="font-weight:bold; font-size:18px;"></div>
+    <div class="label">STUDENT ID</div>
+    <div id="myIdText" class="mono"></div>
+    <div class="label">DID</div>
+    <div id="myDid" class="mono"></div>
+    <div class="label">PUBLIC KEY FINGERPRINT</div>
+    <div id="myFingerprint" class="mono"></div>
+    <div class="label">CREATED</div>
+    <div id="myCreated"></div>
+    <div class="label">YOUR PUBLIC KEY - SHARE THIS SO PEOPLE CAN VERIFY YOU</div>
+    <textarea id="myPubKey" readonly></textarea>
+    <button class="secondary" onclick="copyText('myPubKey')">Copy Public Key</button>
+    <button class="danger" onclick="deleteID()">Delete ID From This Device</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3. Prove It's You</h2>
+  <p>We make a new random challenge each time, so an old signature cannot be replayed.</p>
+  <button onclick="signNewChallenge()">Sign A New Challenge</button>
+  <p id="signStatus" class="result"></p>
+  <div class="label">CHALLENGE</div>
+  <div id="challengeText" class="mono">No challenge yet</div>
+  <div class="label">SIGNATURE</div>
+  <textarea id="signatureText" readonly placeholder="Signature will appear here"></textarea>
+  <button class="secondary" onclick="copyText('signatureText')">Copy Signature</button>
+  <p id="signResult" class="result"></p>
+</div>
+
+<div class="card">
+  <h2>4. Verify Anyone</h2>
+  <p>Paste someone's public key, challenge and signature. We check it with real crypto.</p>
+  <div class="label">PUBLIC KEY (JWK JSON)</div>
+  <textarea id="verifyPubKey" placeholder='{"kty":"EC", "crv":"P-256", "x":"...", "y":"..."}'></textarea>
+  <div class="label">CHALLENGE</div>
+  <input id="verifyChallenge" placeholder="Paste the exact challenge that was signed" />
+  <div class="label">SIGNATURE (Base64)</div>
+  <textarea id="verifySig" placeholder="Paste signature"></textarea>
+  <button onclick="verifyPasted()">Verify Signature</button>
+  <p id="verifyResult" class="result"></p>
+</div>
+
+<p><small>Polytech ID - Built by Mojere Augusta - Depolytech<br>Private key stored in IndexedDB, non-exportable. Public key is safe to share.</small></p>
+
+<script>
+function bufToHex(buffer) {
+  return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function bufToB64(buffer) {
+  let binary = '';
+  const bytes = new Uint8Array(buffer);
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+function b64ToBuf(b64) {
+  const binary = atob(b64.trim());
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes.buffer;
+}
+function makeChallenge() {
+  const rand = new Uint8Array(16);
+  crypto.getRandomValues(rand);
+  return 'polytech-challenge-' + Date.now() + '-' + bufToHex(rand);
+}
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('PolytechIDDB', 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore('keys'); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function savePrivateKey(key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('keys', 'readwrite');
+    tx.objectStore('keys').put(key, 'myKey');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function getPrivateKey() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('keys', 'readonly');
+    const req = tx.objectStore('keys').get('myKey');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function createID() {
+  const name = document.getElementById('displayName').value.trim();
+  const status = document.getElementById('createStatus');
+  if (!name) { status.textContent = 'Enter a name first.'; status.style.color = 'red'; return; }
+  status.textContent = 'Generating your key on this device...';
+  status.style.color = '#111';
+  try {
+    const keyPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);
+    const pubJwk = await crypto.subtle.exportKey('jwk', keyPair.publicKey);
+    const pubRaw = await crypto.subtle.exportKey('raw', keyPair.publicKey);
+    const hashBuf = await crypto.subtle.digest('SHA-256', pubRaw);
+    const hashHex = bufToHex(hashBuf);
+    const year = new Date().getFullYear();
+    const myId = 'Poly-' + year + '-' + hashHex.slice(0, 4).toUpperCase();
+    const did = 'did:polytech:' + hashHex;
+    const meta = { name: name, id: myId, did: did, pubJwk: pubJwk, fingerprint: hashHex, createdAt: new Date().toISOString() };
+    await savePrivateKey(keyPair.privateKey);
+    localStorage.setItem('polytech_meta', JSON.stringify(meta));
+    status.textContent = 'ID created. Your private key never leaves this device.';
+    status.style.color = '#16a34a';
+    renderMyID();
+  } catch (e) {
+    status.textContent = 'Error: ' + e.message;
+    status.style.color = 'red';
+  }
+}
+function renderMyID() {
+  const raw = localStorage.getItem('polytech_meta');
+  const box = document.getElementById('myIDBox');
+  const empty = document.getElementById('noID');
+  if (!raw) { box.style.display = 'none'; empty.style.display = 'block'; return; }
+  const meta = JSON.parse(raw);
+  empty.style.display = 'none';
+  box.style.display = 'block';
+  document.getElementById('myName').textContent = meta.name;
+  document.getElementById('myIdText').textContent = meta.id;
+  document.getElementById('myDid').textContent = meta.did;
+  document.getElementById('myFingerprint').textContent = meta.fingerprint.slice(0, 32);
+  document.getElementById('myPubKey').value = JSON.stringify(meta.pubJwk);
+  document.getElementById('myCreated').textContent = new Date(meta.createdAt).toLocaleString();
+}
+async function signNewChallenge() {
+  const metaRaw = localStorage.getItem('polytech_meta');
+  const status = document.getElementById('signStatus');
+  if (!metaRaw) { status.textContent = 'Create your ID first.'; return; }
+  const challenge = makeChallenge();
+  document.getElementById('challengeText').textContent = challenge;
+  status.textContent = 'Signing...';
+  try {
+    const priv = await getPrivateKey();
+    if (!priv) { status.textContent = 'Private key not found. Create ID again.'; return; }
+    const sigBuf = await crypto.subtle.sign({ name: 'ECDSA', hash: { name: 'SHA-256' } }, priv, new TextEncoder().encode(challenge));
+    const sigB64 = bufToB64(sigBuf);
+    document.getElementById('signatureText').value = sigB64;
+    const meta = JSON.parse(metaRaw);
+    const pubKey = await crypto.subtle.importKey('jwk', meta.pubJwk, { name: 'ECDSA', namedCurve: 'P-256' }, true, ['verify']);
+    const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: { name: 'SHA-256' } }, pubKey, sigBuf, new TextEncoder().encode(challenge));
+    const result = document.getElementById('signResult');
+    if (ok) { result.textContent = 'VERIFIED: ' + meta.name + ' - ' + meta.id + ' - Signature valid for this challenge.'; result.style.color = '#16a34a'; }
+    else { result.textContent = 'FAILED: Signature did not verify.'; result.style.color = 'red'; }
+    status.textContent = 'Done. Share challenge + signature + public key. Anyone can verify, no one can fake it without your private key.';
+  } catch (e) { status.textContent = 'Error: ' + e.message; }
+}
+async function verifyPasted() {
+  const jwkText = document.getElementById('verifyPubKey').value.trim();
+  const challenge = document.getElementById('verifyChallenge').value.trim();
+  const sigB64 = document.getElementById('verifySig').value.trim();
+  const result = document.getElementById('verifyResult');
+  if (!jwkText || !challenge || !sigB64) { result.textContent = 'Paste public key, challenge and signature.'; result.style.color = 'red'; return; }
+  try {
+    const jwk = JSON.parse(jwkText);
+    const pubKey = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, true, ['verify']);
+    const sigBuf = b64ToBuf(sigB64);
+    const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: { name: 'SHA-256' } }, pubKey, sigBuf, new TextEncoder().encode(challenge));
+    if (ok) { result.textContent = 'VERIFIED: Signature is valid for this challenge and this public key.'; result.style.color = '#16a34a'; }
+    else { result.textContent = 'FAILED: Signature does not match.'; result.style.color = 'red'; }
+  } catch (e) { result.textContent = 'Error: ' + e.message; result.style.color = 'red'; }
+}
+function copyText(id) {
+  const el = document.getElementById(id);
+  el.select();
+  navigator.clipboard.writeText(el.value || el.textContent);
+}
+async function deleteID() {
+  if (!confirm('Delete this ID from this device?')) return;
+  localStorage.removeItem('polytech_meta');
+  try {
+    const db = await openDB();
+    const tx = db.transaction('keys', 'readwrite');
+    tx.objectStore('keys').delete('myKey');
+  } catch (e) {}
+  document.getElementById('challengeText').textContent = 'No challenge yet';
+  document.getElementById('signatureText').value = '';
+  document.getElementById('signResult').textContent = '';
+  renderMyID();
+}
+renderMyID();
+</script>
+</body>
+</html>
