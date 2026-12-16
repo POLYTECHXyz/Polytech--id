@@ -83,7 +83,7 @@ Tap **Delete ID From This Device**. This deletes the private key from IndexedDB 
 
 ## Security notes
 
-- Your private key never leaves your device. The site has no server and sends nothing anywhere.
+- Your private key never leaves your device. Nothing is sent anywhere unless you choose **Polytech Cloud sign-in**, which sends only your public key, DID and fingerprint.
 - Sharing your public key is safe. Sharing a signature is safe for that one challenge only.
 - Never share anything called a private key. This site never shows you one, because it is stored as non-exportable.
 - Anyone who copies your public key or ID still cannot sign as you.
@@ -94,7 +94,7 @@ This is a device-bound demo identity, not a government ID.
 
 - Your ID lives in one browser on one device. Opening the site on another phone or laptop will show No ID yet, because that device has a different key.
 - If you clear site data, your private key is gone and you must create a new ID. There is no recovery and no reset.
-- This project has no server, no database, and no account system. Verification happens in the browser with the public key you provide.
+- Local verification happens in the browser with the public key you provide. Optional cloud sign-in uses a Supabase backend (see below).
 - Do not use this for official school, bank, or government verification.
 
 ## Tech stack
@@ -117,6 +117,24 @@ This is a device-bound demo identity, not a government ID.
 3. Create an ID and test signing
 
 Web Crypto requires a secure context, so it works best on GitHub Pages HTTPS.
+
+## Polytech Cloud sign-in (optional)
+
+Passwordless sign-in backed by Supabase. No passwords, no emails, no codes. The device proves it holds its key by signing a one-time challenge.
+
+1. The page asks for a challenge for your DID (`action: "challenge"`).
+2. Your device signs it with its private key (ECDSA P-256, SHA-256).
+3. The server checks the signature (`action: "authenticate"`). On first use it registers your public key; after that it always checks against the stored key.
+4. It returns a session token that is valid for 7 days. The server stores only a SHA-256 hash of the token.
+
+Each challenge expires after 5 minutes and works once, so replayed signatures are rejected.
+
+### Backend files
+
+- `supabase/migrations/20261216053720_passwordless_signin_tables.sql`: tables `identities`, `auth_challenges`, `identity_sessions` and `sign_in_events`, with Row Level Security and the `consume_challenge` function
+- `supabase/functions/polytech-auth/index.ts`: Edge Function with the actions `challenge`, `authenticate`, `session` and `signout`
+
+Endpoint: `https://dlvnhzjgfeampncyhrjg.supabase.co/functions/v1/polytech-auth`
 
 ## License
 
