@@ -1,30 +1,50 @@
-# Contributing
+# Contributing to Polytech ID
 
-Contributions to documentation, accessibility, and visual design are welcome.
+Thanks for contributing. Polytech ID is an identity system, so security rules come first.
 
-## Getting started
+## Security Rules
+
+- Never commit private keys, seed phrases, passwords, or tokens.
+- Never modify the genesis record or `polytech-final.json`.
+- Never change hashes, DIDs, counters, or `chainHead` by hand.
+- If you find a security issue, do not open a public issue with exploit details. Contact the maintainer privately first.
+
+## Before You Start
 
 1. Fork the repository.
-2. Create a branch for your change.
-3. Edit the relevant files.
-4. Preview the page in your browser.
-5. Open a pull request describing your changes.
+2. Create a branch: `git checkout -b fix/short-description`
+3. Make one focused change per pull request.
 
-## Documentation guidelines
+## Run Locally
 
-- Use clear, concise language.
-- Keep examples consistent with the interface.
-- Check links and spelling.
-- Update screenshots when the interface changes.
+```sh
+python -m http.server 8000
+Open `http://localhost:8000`
+```
 
-## Visual improvements
+## Verify Your Change
 
-- Check layouts on mobile and desktop.
-- Use readable text and sufficient contrast.
-- Ensure controls have clear labels.
+Run before opening a pull request:
 
-## Pull request checklist
+```sh
+python verify.py
+python rubric.py
+```
 
-- [ ] Changes are described clearly.
-- [ ] Documentation links work.
-- [ ] The page displays correctly.
+Both must pass. Paste the output in your pull request.
+
+## Pull Request Checklist
+
+- [ ] No private keys or secrets committed
+- [ ] Genesis and `polytech-final.json` unchanged
+- [ ] `verify.py` passes
+- [ ] `rubric.py` passes
+- [ ] Change is explained clearly
+- [ ] Screenshots added for visual changes
+
+## Good Contributions
+
+- Bug fixes with a clear reproduction
+- Documentation improvements
+- Tests for verification, counters, and replay protection
+- Accessibility and visual improvements that do not change identity logic
