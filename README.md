@@ -6,7 +6,7 @@ Polytech ID gives you a signed identity that lives on your device. You create a 
 
 Built by EDE MOJERE AUGUSTA - Depolytech
 
-Live demo: https://polytechxyz.github.io
+Live demo: https://polytechxyz.github.io/Polytech--id/
 
 ## What it is
 
