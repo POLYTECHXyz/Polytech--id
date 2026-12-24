@@ -48,3 +48,11 @@ Both must pass. Paste the output in your pull request.
 - Documentation improvements
 - Tests for verification, counters, and replay protection
 - Accessibility and visual improvements that do not change identity logic
+
+## Documentation and Accessibility
+
+- Use clear language and descriptive headings.
+- Keep instructions consistent with the current interface.
+- Check links and spelling before submitting changes.
+- Use readable text, clear labels, and sufficient color contrast.
+- Include screenshots for visual changes when helpful.
