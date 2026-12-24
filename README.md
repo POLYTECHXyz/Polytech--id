@@ -6,7 +6,7 @@ Polytech ID gives you a signed identity that lives on your device. You create a 
 
 Built by EDE MOJERE AUGUSTA - Depolytech
 
-Live demo: https://polytechxyz.github.io/Polytech--id/
+**Live demo:** [https://polytechxyz.github.io/Polytech--id/](https://polytechxyz.github.io/Polytech--id/)
 
 ## What it is
 
@@ -123,7 +123,7 @@ Web Crypto requires a secure context, so it works best on GitHub Pages HTTPS.
 Passwordless sign-in backed by Supabase. No passwords, no emails, no codes. The device proves it holds its key by signing a one-time challenge.
 
 1. The page asks for a challenge for your DID (`action: "challenge"`).
-2. Your device signs it with its private key (ECDSA P-256, SHA-256).
+2. Your device signs it with your private key (ECDSA P-256, SHA-256).
 3. The server checks the signature (`action: "authenticate"`). On first use it registers your public key; after that it always checks against the stored key.
 4. It returns a session token that is valid for 7 days. The server stores only a SHA-256 hash of the token.
 
